@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link id="favicon" rel="icon" type="image/png" href="https://i.imgur.com/LnOJ2tn.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Axium AI</title>
+    <script>
+      // This script runs before React to prevent a flash of the wrong theme.
+      // It sets the theme AND favicon based on localStorage or defaults to dark.
+      (function() {
+        const theme = localStorage.getItem('theme') || 'dark';
+        const favicon = document.getElementById('favicon');
+        const darkLogo = "https://i.imgur.com/LnOJ2tn.png";
+        const lightLogo = "https://i.imgur.com/NvwRBDR.png";
+        
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+          if (favicon) favicon.href = darkLogo;
+        } else {
+          document.documentElement.classList.remove('dark');
+          if (favicon) favicon.href = lightLogo;
+        }
+      })();
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Configure Tailwind CSS for class-based dark mode
+      tailwind.config = {
+        darkMode: 'class',
+      }
+    </script>
+    <style>
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        margin: 0;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^11.3.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
